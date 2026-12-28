@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+option csharp_namespace = "_4EPlatform.Application.Protos.TransactionTaskProto";
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+service TaskRealtedStudyProtoService {
+
+
+ rpc GetStudiesByIds (GetStudiesByIdsRequest) returns (GetStudiesByIdsResponse);
+
+	
+  
+}
+
+message GetStudiesByIdsRequest
+{
+	 repeated google.protobuf.StringValue StudyIds=1;
+}
+
+message GetStudiesByIdsResponse
+{
+	 repeated StudyProtoModel StudyProtoModel=1;
+}
+
+message StudyProtoModel
+{
+	
+	  google.protobuf.StringValue Code=1;
+	  google.protobuf.StringValue StudyDescrbtion=2;
+	    google.protobuf.StringValue CreatedBy=3;
+ repeated  google.protobuf.StringValue UserIds=4;
+	
+}

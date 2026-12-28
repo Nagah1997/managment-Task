@@ -1,0 +1,55 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "_4EPlatform.Application.Protos.TaskAssignmentProto";
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+service TaskAssignmentProtoService {
+
+  rpc GetAllUserHaveTasks (RequesteGetAllUserHaveTasks) returns (ResponseGetAllUserHaveTasks);
+  rpc  GetTasksWorkload (RequesteGetTasksWorkload) returns (ResponseGetTasksWorkload);
+  rpc  GetGlobalStats (RequesteGetTasksWorkload) returns (TaskGlobalSummaryResponseProto);
+
+
+}
+ message RequesteGetAllUserHaveTasks{}
+ message ResponseGetAllUserHaveTasks
+ {
+ repeated TaskAssignmentDTOProto TaskAssignmentDTOProto=1;
+ }
+ message TaskAssignmentDTOProto
+ {
+  google.protobuf.StringValue UserId=1;
+  google.protobuf.StringValue CreatedOn=2;
+
+ }
+
+
+ message RequesteGetTasksWorkload
+ {
+ repeated google.protobuf.StringValue UserIds=1;
+   google.protobuf.StringValue StartDate=2;
+   google.protobuf.StringValue EndDate=3;
+ }
+
+ message ResponseGetTasksWorkload
+ {
+ repeated TasksWorkloadDTOProto TaskAssignmentDTOProto=1;
+ }
+ message TasksWorkloadDTOProto
+ {
+  google.protobuf.StringValue UserId=1;
+  google.protobuf.StringValue CreatedOn=2;
+  int64 CurrentWorkload=3;
+  int64 TotalWorkload=4;
+  int32 CountCurrentTasks=5;
+ 
+ }
+
+  message TaskGlobalSummaryResponseProto
+ {
+  int32 TotalTasks=1;
+  int64 TotalCurrent=2;
+  int64 TotalOverall=3;
+
+ }

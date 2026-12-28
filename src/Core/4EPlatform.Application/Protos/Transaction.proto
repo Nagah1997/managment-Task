@@ -1,0 +1,32 @@
+syntax = "proto3";
+option csharp_namespace = "_4EPlatform.Application.Proto.TransactionProto";
+
+
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+service TransactionProtoService {
+
+	rpc SaveTaskTransaction (SaveTaskTransactionRequest) returns (SaveTaskTransactionResponse);
+	rpc ReferTaskTransaction (ReferTaskTransactionRequest) returns (ReferTaskTransactionResponse);
+}
+
+message SaveTaskTransactionRequest {
+	string TaskId = 1;
+	string TransactionId = 2;
+}
+message SaveTaskTransactionResponse {
+	bool IsSuccess = 1;
+	string Message = 2;
+}
+
+
+message ReferTaskTransactionRequest {
+	string TaskId = 1;
+	string TransactionId = 2;
+}
+message ReferTaskTransactionResponse {
+	bool IsSuccess = 1;
+	string Message = 2;
+}

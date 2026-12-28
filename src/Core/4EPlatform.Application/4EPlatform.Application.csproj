@@ -1,0 +1,73 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>_4EPlatform.Application</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+	<ItemGroup>
+		<Compile Remove="Features\TaskFeature\**" />
+		<Compile Remove="Services\**" />
+		<EmbeddedResource Remove="Features\TaskFeature\**" />
+		<EmbeddedResource Remove="Services\**" />
+		<None Remove="Features\TaskFeature\**" />
+		<None Remove="Services\**" />
+	</ItemGroup>
+	<ItemGroup>
+	  <None Remove="Protos\LookupsProto\LookUp.proto" />
+	  <None Remove="Protos\ReceivedNotification.proto" />
+	  <None Remove="Protos\RelatedLKSecretLevelForTasks.proto" />
+	  <None Remove="Protos\TaskRealtedCases.proto" />
+	  <None Remove="Protos\TaskRealtedStudy.proto" />
+	  <None Remove="Protos\Transaction.proto" />
+	  <None Remove="Protos\User\UserProto.proto" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Protobuf Include="Protos\ReceivedNotification.proto" GrpcServices="Client" />
+	  <Protobuf Include="Protos\RelatedLKSecretLevelForTasks.proto" GrpcServices="Server" />
+	  <Protobuf Include="Protos\TaskRealtedCases.proto" GrpcServices="Client" />
+	  <Protobuf Include="Protos\TaskRealtedStudy.proto" GrpcServices="Client" />
+	  <Protobuf Include="Protos\Transaction.proto" GrpcServices="Client" />
+	  <Protobuf Include="Protos\TransactionTask.proto" />
+	  <Protobuf Include="Protos\TaskAssignmentProto.proto" GrpcServices="Server" />
+	  <Protobuf Include="Protos\LookupsProto\LookUp.proto" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="AutoMapper" Version="14.0.0" />
+		<PackageReference Include="Ardalis.Result.AspNetCore" Version="10.1.0" />
+		<PackageReference Include="FluentValidation" Version="11.11.0" />
+		<PackageReference Include="Grpc.AspNetCore" Version="2.70.0" />
+		<PackageReference Include="Grpc.Core.Api" Version="2.70.0" />
+		<PackageReference Include="MediatR" Version="12.1.1" />
+
+		<PackageReference Include="MediatR.Extensions.Microsoft.DependencyInjection" Version="11.1.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.0" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="3.1.19" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.14">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.9" />
+		<PackageReference Include="DocumentFormat.OpenXml" Version="3.3.0" />
+		<PackageReference Include="PDFsharp" Version="6.2.2" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\4EPlatForm.Infrastrucure\4EPlatForm.Infrastrucure.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Protobuf Include="Protos\TransactionRelated\TaskTransactionRelatedProto.proto" GrpcServices="Server" />
+	  <Protobuf Include="Protos\User\UserProto.proto" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Reference Include="_4EPlatform.Validation">
+	    <HintPath>..\4EPlatform.Domain\CustomValidationInjection\_4EPlatform.Validation.dll</HintPath>
+	  </Reference>
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Attributes\" />
+	  <Folder Include="Common\" />
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,104 @@
+syntax = "proto3";
+
+option csharp_namespace = "_4EPlatform.Application.Protos.TransactionRelated";
+import "google/protobuf/wrappers.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+package transactionrelated;
+
+service TaskTransactionRelatedProto {
+  rpc AddTransactionRelated (AddTransactionRelatedRequest) returns (AddTransactionRelatedResponse);
+rpc GetProcessorsAndConnectionsInTask (GetProcessorsAndConnectionsInTaskRequest) returns (GetProcessorsAndConnectionsInTaskResponse);
+
+}
+message GetProcessorsAndConnectionsInTaskRequest {
+ 	repeated GetProcessorsAndConnectionsInTaskList GetProcessorsAndConnectionsInTaskList = 1 ;
+
+}
+
+message GetProcessorsAndConnectionsInTaskList {
+    google.protobuf.StringValue ReferenceId = 1;
+	google.protobuf.StringValue TransactionsId = 2;
+	google.protobuf.Int32Value Reference = 3;
+	google.protobuf.StringValue RelatedId = 4;
+}
+
+message GetProcessorsAndConnectionsInTaskResponse {
+	google.protobuf.BoolValue IsSuccess = 1;
+	google.protobuf.StringValue Message = 2;
+	repeated GetProcessorsAndConnectionsResponseInTaskList GetProcessorsAndConnectionsResponseInTaskList = 3 ;
+
+}
+message GetProcessorsAndConnectionsResponseInTaskList {
+	google.protobuf.StringValue taskTypeAr = 1;
+  google.protobuf.StringValue taskTypeEn = 2;
+  google.protobuf.Int32Value status = 3;
+  google.protobuf.StringValue transactionsId = 4;
+  google.protobuf.StringValue transactionNumber = 5;
+  google.protobuf.StringValue referenceId = 6;
+  google.protobuf.StringValue OwnerId = 7;
+  google.protobuf.StringValue createdOn = 8;
+  google.protobuf.StringValue note = 9;
+
+  repeated ProcessorsAndConnectionsInTaskAttachmentDto attachments = 10;
+	google.protobuf.StringValue RelatedId = 11;
+	 CompletionAttachment CompletionAttachment = 12;
+   FollowUpAttachment FollowUpAttachment = 13;
+}
+
+message CompletionAttachment {
+	repeated CompletionAttachmentGroup groups = 1;
+}
+message CompletionAttachmentGroup {
+  google.protobuf.StringValue note = 1;
+  repeated ProcessorsAndConnectionsInTaskAttachmentDto attachments = 2;
+}
+
+message FollowUpAttachment {
+ repeated FollowUpAttachmentGroup FollowUpAttachmentGroup = 1 ;
+
+}
+
+message FollowUpAttachmentGroup {
+  google.protobuf.StringValue note = 1;
+  repeated ProcessorsAndConnectionsInTaskAttachmentDto attachments = 2;
+}
+
+message ProcessorsAndConnectionsInTaskAttachmentDto {
+  google.protobuf.StringValue lKSecretLevelId = 1;
+  google.protobuf.StringValue lKAttachmentTypeId = 2;
+  google.protobuf.StringValue note = 3;
+  google.protobuf.StringValue descreption = 4;
+  google.protobuf.StringValue path = 5;
+  google.protobuf.StringValue fileName = 6;
+  google.protobuf.StringValue name = 7;
+  google.protobuf.Int32Value attachmentType = 8;
+  google.protobuf.Int32Value urlType = 9;
+    google.protobuf.StringValue Id = 10;
+    google.protobuf.StringValue CreatOn = 11;
+
+}
+
+
+message TransactionRelatedFile {
+  string lk_secret_level_id = 1;
+  string note = 2;
+  string descreption = 3;
+  string name = 4;
+  string file_name = 5;
+  string path = 6;
+  string lk_attachment_type_id = 7; // empty string when null
+  bool IsMain= 8;
+}
+
+message AddTransactionRelatedRequest {
+  string transactions_id = 1;
+  string noteRefel = 2;
+  repeated TransactionRelatedFile files = 3;
+  int32 Reference = 4;
+}
+
+message AddTransactionRelatedResponse {
+  bool success = 1;
+  string message = 2;
+}
