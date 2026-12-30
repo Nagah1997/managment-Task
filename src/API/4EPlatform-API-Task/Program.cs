@@ -1,4 +1,5 @@
 using _4EPlatform.PermissionsGroupingChecker;
+using _4EPlatform_API_Task;
 using _4EPlatform_API_Task.MiddleWares;
 using _4EPlatform_Transactions_API.Extention;
 using Microsoft.AspNetCore.Http.Features;
@@ -66,7 +67,10 @@ try
     //builder.Host.UseSerilog(logger);
     // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
     builder.Services.AddEndpointsApiExplorer();
-
+    builder.Services.AddSwaggerGen(options =>
+    {
+        options.OperationFilter<CustomOperationFilter>();
+    });
     #region Swagger
     builder.Services.AddSwaggerGen(c =>
     {
@@ -105,7 +109,7 @@ try
             );
     });
     #endregion
-    builder.Services.AddSwaggerGen();
+  
     builder.Services.AddTransient<IHttpContextAccessor, HttpContextAccessor>();
     builder.Services.AddRateLimitings(builder.Configuration);
 

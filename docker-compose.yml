@@ -1,0 +1,19 @@
+
+services:
+
+  api:
+    image: mahmoudnagah57/4eplatformtask-api:latest
+
+    container_name: 4eplatform-api
+
+    ports:
+      - "8081:8080"
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+
+      ASPNETCORE_URLS: http://+:8080
+
+      ConnectionStrings__DefaultConnection: "${DEFAULT_CONNECTION:?Set DEFAULT_CONNECTION in .env}"
+
+    restart: unless-stopped
