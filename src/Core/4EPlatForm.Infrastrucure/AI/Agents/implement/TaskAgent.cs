@@ -8,7 +8,7 @@ using OpenAI.Chat;
 using System.Text.Json;
 
 
-namespace _4EPlatForm.Infrastrucure.AI.Agents
+namespace _4EPlatForm.Infrastrucure.AI.Agents.implement
 {
     public class TaskAgent : IAgentService
     {

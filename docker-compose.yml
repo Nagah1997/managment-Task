@@ -15,5 +15,7 @@ services:
       ASPNETCORE_URLS: http://+:8080
 
       ConnectionStrings__DefaultConnection: "${DEFAULT_CONNECTION:?Set DEFAULT_CONNECTION in .env}"
+      Qdrant__Url: "http://taskai-qdrant:6333"
+      Qdrant__CollectionName: "task-guidelines"
 
     restart: unless-stopped

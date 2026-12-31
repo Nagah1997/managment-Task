@@ -8,7 +8,7 @@ using _4EPlatform.Application.IClientGrpc.User;
 using _4EPlatform.Application.Service.LKSecretLevelServices;
 using _4EPlatform.Application.Service.TransactionStudiesServices;
 using _4EPlatform.PermissionsGroupingChecker;
-using _4EPlatForm.Infrastrucure.AI.Agents;
+using _4EPlatForm.Infrastrucure.AI.Agents.implement;
 using _4EPlatForm.Infrastrucure.AI.Agents.Interfaces;
 using _4EPlatForm.Infrastrucure.AI.AiTaskAssistant;
 using _4EPlatForm.Infrastrucure.Casching;
@@ -122,6 +122,11 @@ namespace _4EPlatform_API_Template.Extention
 
             services.AddScoped<ITaskAssistant, AiTaskAssistant>();
             services.AddScoped<IAgentService, TaskAgent>();
+            services.AddScoped<IManagmentAgentService, TaskManagerAgent>();
+            services.AddScoped<IUserTasksAgent, UserTasksAgent>();
+            services.AddScoped<IStatisticsAgent, StatisticsAgent>();
+            services.AddScoped<IOverdueAgent,OverdueAgent>();
+            services.AddScoped<IStatusAgent, StatusAgent>();
             services.AddScoped< ITaskAssistant, AiTaskAssistant>();
             services.AddScoped(typeof(IUnitOfWork), typeof(UnitOfWork));
             services.AddScoped(typeof(IGRepository<>), typeof(GRepository<>));
