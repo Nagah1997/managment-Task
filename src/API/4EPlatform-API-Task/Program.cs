@@ -163,13 +163,12 @@ try
     //    await seeder.SeedAsync();
     //}
 
-    if (builder.Configuration?.GetValue<bool>("IsDevelopment") ?? false)
-    {
+
 
         app.UseSwagger();
         app.UseSwaggerUI();
 
-    }
+ 
     app.UseHsts();
 
 
