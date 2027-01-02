@@ -3,12 +3,12 @@
 namespace _4EPlatform_API_Task.Controllers
 
 {
-    public class AgentController : ControllerBase
+    public class AgentsController : ControllerBase
     {
         private readonly IAgentService _agentService;
         private readonly IManagmentAgentService _ManagmentAgentService;
 
-        public AgentController(IAgentService agentService, IManagmentAgentService ManagmentAgentService)
+        public AgentsController(IAgentService agentService, IManagmentAgentService ManagmentAgentService)
         {
             _agentService = agentService;
             _ManagmentAgentService= ManagmentAgentService;
